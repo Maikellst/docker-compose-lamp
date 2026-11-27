@@ -26,3 +26,8 @@ Preguntas sobre la infraestructura
 - ¿Qué diferencia hay entre imagen y contenedor? Una imagen es una plantilla inmutable que contiene el sistema base, librerías y configuración necesarias; un contenedor es una instancia en ejecución creada a partir de esa imagen.
 - ¿Qué diferencia hay entre puerto interno y externo? El puerto interno es el puerto en el que escucha el servicio dentro de la red privada de Docker, mientras que el puerto externo es el puerto de la máquina anfitriona (Windows) desde el cual accedemos a ese servicio.
 - ¿Por qué Apache funciona sin instalarlo directamente en Windows? Porque se ejecuta aislado dentro de un contenedor Linux gestionado por Docker Desktop (sobre WSL2), con sus propias dependencias independientes de Windows.
+Comunicación entre contenedores
+- ¿Por qué `database` y no `localhost`? Porque dentro del contenedor `webserver`, `localhost` apunta al propio contenedor de Apache/PHP, no al de MySQL. Docker Compose incluye un DNS interno que resuelve el nombre del servicio (`database`) a la IP del contenedor de MySQL.
+- ¿Qué contenedores se comunican? El contenedor `webserver` (Apache/PHP) se comunica con el contenedor `database` (MySQL) a través de la red interna de Docker Compose.
+- ¿Por qué usar variables de entorno para las credenciales? Para no escribir contraseñas en claro dentro del código fuente PHP, evitando que se filtren al subir el proyecto a GitHub y facilitando cambiarlas desde `.env`.
+- ¿Qué ocurre si MySQL deja de funcionar? La conexión `new mysqli(...)` falla y `servicios.php` devuelve un error de conexión, aunque `smr.php` sigue cargando porque no depende de la base de datos.
