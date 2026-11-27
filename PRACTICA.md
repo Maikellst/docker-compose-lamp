@@ -39,3 +39,16 @@ Ciclo de vida y persistencia
 - ¿Se conservan los archivos PHP y los registros de MySQL? Sí, tanto los archivos PHP como los 5 registros de la base de datos se conservan intactos tras ejecutar `down` y volver a levantar con `up -d`.
 - ¿Dónde se almacenan los datos? Los archivos PHP se almacenan en la carpeta local `www/` y los datos de MySQL en la carpeta local `data/` de la máquina anfitriona.
 - ¿Qué función cumple `volumes` en `docker-compose.yml`? Vincula carpetas del equipo anfitrión con rutas internas de los contenedores para garantizar que los archivos y los datos de la base de datos persistan aunque los contenedores se eliminen o recreen.
+Capturas de la práctica
+
+ 1. Contenedores activos en Docker Desktop
+![Contenedores activos](capturas/docker.png)
+
+ 2. Página de información del servidor (`smr.php`)
+![Información del servidor](capturas/servidor.png)
+
+ 3. Tabla `servicios` en phpMyAdmin
+![Base de datos MySQL](capturas/mysql.png)
+
+ 4. Directorio de servicios conectado a MySQL (`servicios.php`)
+![Directorio de servicios](capturas/servicios.png)
